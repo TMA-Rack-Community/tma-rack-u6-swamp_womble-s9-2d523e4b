@@ -1,0 +1,101 @@
+{
+    "schema": 1,
+    "id": "u6.swamp_womble",
+    "version": "1.0.1",
+    "name": "SWAMP WOMBLE",
+    "description": "Frog croak voice: oscillator chopped by a croak gate (sine to square morph), with rate knob/CV, croak grit, gargle and grump CV.",
+    "author": "Norti Fibimaci",
+    "license": "MIT",
+    "ports": [
+        {
+            "id": "pitch_cv",
+            "name": "PITCH",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "gate_rate_cv",
+            "name": "RATE",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "gate_in",
+            "name": "RIBBIT",
+            "signal": "gate",
+            "direction": "in"
+        },
+        {
+            "id": "audio_out",
+            "name": "CROAK",
+            "signal": "audio",
+            "direction": "out"
+        },
+        {
+            "id": "grump_cv",
+            "name": "GRUMP",
+            "signal": "cv",
+            "direction": "out"
+        }
+    ],
+    "knobs": [
+        {
+            "id": "pitch",
+            "name": "PITCH",
+            "min": -24,
+            "max": 24,
+            "default": 0,
+            "unit": "st"
+        },
+        {
+            "id": "wobble",
+            "name": "WOBBLE",
+            "min": 0,
+            "max": 1,
+            "default": 0.3,
+            "unit": ""
+        },
+        {
+            "id": "croak",
+            "name": "CROAK",
+            "min": 0,
+            "max": 1,
+            "default": 0.5,
+            "unit": ""
+        },
+        {
+            "id": "gargle",
+            "name": "GARGLE",
+            "min": 0,
+            "max": 1,
+            "default": 0.4,
+            "unit": ""
+        },
+        {
+            "id": "gate_rate",
+            "name": "RATE",
+            "min": 0.5,
+            "max": 50,
+            "default": 20,
+            "unit": "Hz"
+        },
+        {
+            "id": "shape",
+            "name": "SHAPE",
+            "min": 0,
+            "max": 1,
+            "default": 0.5,
+            "unit": ""
+        }
+    ],
+    "state": {
+        "phase": 0,
+        "gphase": 0,
+        "garg_phase": 0,
+        "grump_phase": 0,
+        "freq": 440,
+        "gate_shape": 0
+    },
+    "git_url": "",
+    "demo_patch": "VE1BUmFjawABB3ZlcnNpb24AAQUBBgAAAGxpdFNvY2tldHMAAQECY2FzZUNvdW50AAEFAQEAAABjYXNlSUQwAAEFAQEAAABoaWRlQ2FibGVzAAEBA3ByZXNldE5hbWUAARYFU1dBTVAgV09NQkxFIGRlZmF1bHQAcHJlc2V0RWRpdGVkAAEBAwEQTW9kdWxlAAEEaWQAAQUBAgAAAHR5cGUAAQUBBwAAAGNhc2UAAQUBAAAAAHRpdGxlAAECBQAATW9kdWxlAAEIaWQAAQUBAwAAAHR5cGUAAQUBCAAAAGNhc2UAAQUBAAAAAHRpdGxlAAECBQB2MAABCQQAAAAAAADwv3YxAAEJBAAAAAAAAPC/djIAAQkEAAAAAAAAQ0B2MwABCQQAAAAAAABFQABNb2R1bGUAAQtpZAABBQENAAAAdHlwZQABBQFVAAAAY2FzZQABBQEAAAAAdGl0bGUAAQIFAGNvbW11bml0eQAC4QgFeyJzY2hlbWEiOiAxLCAiaWQiOiAidTYuc3dhbXBfd29tYmxlIiwgInZlcnNpb24iOiAiMS4wLjEiLCAibmFtZSI6ICJTV0FNUCBXT01CTEUiLCAiZGVzY3JpcHRpb24iOiAiRnJvZyBjcm9hayB2b2ljZTogb3NjaWxsYXRvciBjaG9wcGVkIGJ5IGEgY3JvYWsgZ2F0ZSAoc2luZSB0byBzcXVhcmUgbW9ycGgpLCB3aXRoIHJhdGUga25vYi9DViwgY3JvYWsgZ3JpdCwgZ2FyZ2xlIGFuZCBncnVtcCBDVi4iLCAiYXV0aG9yIjogIk5vcnRpIEZpYmltYWNpIiwgImRldmVsb3BlciI6ICIiLCAibGljZW5zZSI6ICJNSVQiLCAicG9ydHMiOiBbeyJpZCI6ICJwaXRjaF9jdiIsICJuYW1lIjogIlBJVENIIiwgInNpZ25hbCI6ICJjdiIsICJkaXJlY3Rpb24iOiAiaW4ifSwgeyJpZCI6ICJnYXRlX3JhdGVfY3YiLCAibmFtZSI6ICJSQVRFIiwgInNpZ25hbCI6ICJjdiIsICJkaXJlY3Rpb24iOiAiaW4ifSwgeyJpZCI6ICJnYXRlX2luIiwgIm5hbWUiOiAiUklCQklUIiwgInNpZ25hbCI6ICJnYXRlIiwgImRpcmVjdGlvbiI6ICJpbiJ9LCB7ImlkIjogImF1ZGlvX291dCIsICJuYW1lIjogIkNST0FLIiwgInNpZ25hbCI6ICJhdWRpbyIsICJkaXJlY3Rpb24iOiAib3V0In0sIHsiaWQiOiAiZ3J1bXBfY3YiLCAibmFtZSI6ICJHUlVNUCIsICJzaWduYWwiOiAiY3YiLCAiZGlyZWN0aW9uIjogIm91dCJ9XSwgImtub2JzIjogW3siaWQiOiAicGl0Y2giLCAibmFtZSI6ICJQSVRDSCIsICJtaW4iOiAtMjQsICJtYXgiOiAyNCwgImRlZmF1bHQiOiAwLCAidW5pdCI6ICJzdCJ9LCB7ImlkIjogIndvYmJsZSIsICJuYW1lIjogIldPQkJMRSIsICJtaW4iOiAwLCAibWF4IjogMSwgImRlZmF1bHQiOiAwLjMsICJ1bml0IjogIiJ9LCB7ImlkIjogImNyb2FrIiwgIm5hbWUiOiAiQ1JPQUsiLCAibWluIjogMCwgIm1heCI6IDEsICJkZWZhdWx0IjogMC41LCAidW5pdCI6ICIifSwgeyJpZCI6ICJnYXJnbGUiLCAibmFtZSI6ICJHQVJHTEUiLCAibWluIjogMCwgIm1heCI6IDEsICJkZWZhdWx0IjogMC40LCAidW5pdCI6ICIifSwgeyJpZCI6ICJnYXRlX3JhdGUiLCAibmFtZSI6ICJSQVRFIiwgIm1pbiI6IDAuNSwgIm1heCI6IDUwLCAiZGVmYXVsdCI6IDIwLCAidW5pdCI6ICJIeiJ9LCB7ImlkIjogInNoYXBlIiwgIm5hbWUiOiAiU0hBUEUiLCAibWluIjogMCwgIm1heCI6IDEsICJkZWZhdWx0IjogMC41LCAidW5pdCI6ICIifV0sICJkaWdlc3QiOiAiZjNkYTg4MTNkMjJhZmM0NTE5ODFkYWFlMTlmYzNkN2ZlN2E5MWY0ZDhmMDM4MjBjMGM2ODU0MWM3M2ViMDg2MyIsICJoZWxwIjogIlNXQU1QIFdPTUJMRSBpcyBhIGZyb2cgY3JvYWsgdm9pY2UuIEF1ZGlvIG9zY2lsbGF0b3I6IFBJVENIIENWIGluICgxIFYvb2N0LCAwIFYgPSBBNCkgYW5kIFBJVENIIGtub2IgKHNlbWl0b25lcyAtMjQuLisyNCkuIFRoZSBvc2NpbGxhdG9yIGlzIGNob3BwZWQgYnkgYSBjcm9hayBnYXRlOiBSQVRFIGtub2IgMC41Li41MCBIeiBzZXRzIGdhdGUgc3BlZWQ7IFJBVEUgQ1YgaXMgMSBWL29jdCAoMCBWID0ga25vYiByYXRlLCArMSBWID0gZG91YmxlLCAtMSBWID0gaGFsZikuIFNIQVBFIGlzIGEgaGFyZCBzd2l0Y2g6IGJlbG93IDAuNSA9IHNpbmUgKHNtb290aCksIGFib3ZlIDAuNSA9IHNxdWFyZSAoaGFyZCBjaG9wKS4gQ1JPQUsgc2V0cyBncml0L2xldmVsLiBHQVJHTEUgc2V0cyBmYXN0IHJhdHRsZSBBTSAoNDAuLjEzMCBIeikuIFdPQkJMRSBzY2FsZXMgR1JVTVAuIFJJQkJJVCBpbnB1dCBpcyByZXNlcnZlZCAodW51c2VkKS4gQ1JPQUsgKGF1ZGlvIG91dCkgaXMgdGhlIHZvaWNlLiBHUlVNUCAoQ1Ygb3V0KSBpcyBhIHNsb3cgc2luZSBzY2FsZWQgYnkgV09CQkxFLiBQYXRjaDogQ1JPQUsgLT4gUmFjayBhdWRpbyBvdXQuIFRlc3Q6IFBJVENIIDAgViwgUkFURSAyMCBIeiwgU0hBUEUgMC41LCBDUk9BSyAwLjUsIEdBUkdMRSAwLjQgLT4gY2hvcHBlZCB+NDQwIEh6IGNyb2FrLiBSQVRFIDUgSHogc2xvdyByaWJiaXQsIDUwIEh6IGJ1enouIFNIQVBFIDAuMSBzbW9vdGgsIDAuOSBoYXJkIGNob3AuIFBJVENIIC0xMiAtPiB+MjIwIEh6IGdydW1wLiBMaW1pdHM6IHJhdyBvc2NpbGxhdG9yLCBubyBmaWx0ZXIvZm9ybWFudCwgbW9ubywgUklCQklUIHVudXNlZCwgU0hBUEUgaXMgc2luZS9zcXVhcmUgc3dpdGNoIG9ubHkgKG5vIHNhdyksIG5vIHBpdGNoIHZpYnJhdG8sIGdydW1wIGlzIHBsYWluIHNpbmUsIHN0YXRlIG5vdCBzYXZlZCB3aXRoIHByb2plY3QuIFJlcGxhY2UgYXV0aG9yIHBsYWNlaG9sZGVyIGJlZm9yZSBwdWJsaXNoaW5nLiJ9AHYwAAEJBAAAAACMIR1AdjEAAQkEAAAAQA543D92MgABCQQAAACAAx7fP3YzAAEJBAAAAKCg1dc/djQAAQkEAAAAAAAANEB2NQABCQQAAAAAAADgPwBNb2R1bGUAAQxpZAABBQEMAAAAdHlwZQABBQEpAAAAY2FzZQABBQEAAAAAdGl0bGUAAQIFAHYwAAEJBAAAAKCClGE/djEAAQkEAAAAIJZ72j92MgABCQQAAAAADXjLP3YzAAEJBAAAAGAM6ew/djQAAQkEAAAAYJIZgD92NQABCQQAAADArk3EP3Y2AAEJBAAAAOCmNaM/djcAAQkEAAAAAAAA8D8ATW9kdWxlAAEGaWQAAQUBBAAAAHR5cGUAAQUBBgAAAGNhc2UAAQUBAAAAAHRpdGxlAAECBQB2MAABCQQAAADAzMzkP3YxAAEJBAAAAAAAAAAAAE1vZHVsZQABCGlkAAEFAQYAAAB0eXBlAAEFAQIAAABjYXNlAAEFAQAAAAB0aXRsZQABAgUAdjAAAQkEAAAAgM2sgEB2MQABCQQAAAAAihXnP3YyAAEJBAAAAAAAAAAAdjMAAQkEAAAAAAAAEEAAQ2FibGUAAQRmcm9tAAEFAQIAAABvdXQAAQUBAAAAAHRvAAEFAQMAAABpbgABBQEAAAAAAENhYmxlAAEEZnJvbQABBQEGAAAAb3V0AAEFAQIAAAB0bwABBQEEAAAAaW4AAQUBAAAAAABDYWJsZQABBGZyb20AAQUBDAAAAG91dAABBQEEAAAAdG8AAQUBBgAAAGluAAEFAQAAAAAAQ2FibGUAAQRmcm9tAAEFAQMAAABvdXQAAQUBAgAAAHRvAAEFAQwAAABpbgABBQEBAAAAAENhYmxlAAEEZnJvbQABBQEMAAAAb3V0AAEFAQMAAAB0bwABBQEGAAAAaW4AAQUBAQAAAABDYWJsZQABBGZyb20AAQUBAwAAAG91dAABBQEDAAAAdG8AAQUBDAAAAGluAAEFAQIAAAAAQ2FibGUAAQRmcm9tAAEFAQMAAABvdXQAAQUBAgAAAHRvAAEFAQ0AAABpbgABBQECAAAAAENhYmxlAAEEZnJvbQABBQEDAAAAb3V0AAEFAQMAAAB0bwABBQENAAAAaW4AAQUBAQAAAABDYWJsZQABBGZyb20AAQUBDQAAAG91dAABBQEDAAAAdG8AAQUBDAAAAGluAAEFAQAAAAAAQ2FibGUAAQRmcm9tAAEFAQMAAABvdXQAAQUBAQAAAHRvAAEFAQ0AAABpbgABBQEAAAAAAA=="
+}

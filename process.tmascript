@@ -1,0 +1,8 @@
+state.garg_phase = wrap(state.garg_phase + (40 + param.gargle * 90) / sample_rate)
+state.freq = 440 * exp2(input.pitch_cv + param.pitch / 12)
+state.phase = wrap(state.phase + state.freq / sample_rate)
+state.gphase = wrap(state.gphase + param.gate_rate * exp2(input.gate_rate_cv) / sample_rate)
+state.gate_shape = select(param.shape < 0.5, sin(state.gphase * 6.283185307), select(state.gphase < 0.5, 1, -1))
+state.grump_phase = wrap(state.grump_phase + 0.7 / sample_rate)
+out.audio_out = tanh(sin(state.phase * 6.283185307) * state.gate_shape * (1 + param.croak) * select(state.garg_phase < 0.5, 1, 0.3) * 2) * 0.7
+out.grump_cv = sin(state.grump_phase * 6.283185307) * param.wobble
